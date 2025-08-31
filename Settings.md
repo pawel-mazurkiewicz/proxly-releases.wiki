@@ -98,8 +98,6 @@ You can select a browser using keyboard (1-9) - The popup will disappear in a 60
 - New users: Start with "Show Selection Panel" to learn which URLs need rules
 - Experienced users: Use "Open in Fallback Browser" for seamless operation
 
-*[Screenshot: Default behavior picker showing both options]*
-
 ### Fallback Browser
 **What it does**: The browser used when no rules match and you've chosen "Open in Fallback Browser".
 
@@ -157,8 +155,6 @@ You can select a browser using keyboard (1-9) - The popup will disappear in a 60
 - Receive security updates promptly
 - Stay compatible with new browser versions
 
-*[Screenshot: Automatic updates toggle]*
-
 ### Update Check Frequency
 **What it does**: Controls how often Proxly checks for updates.
 
@@ -166,8 +162,6 @@ You can select a browser using keyboard (1-9) - The popup will disappear in a 60
 - **Daily**: Checks every day
 - **Weekly**: Checks once per week
 - **Monthly**: Checks once per month
-
-*[Screenshot: Update frequency dropdown menu]*
 
 ### Current Version & Manual Check
 **What it does**: Shows your current Proxly version and allows manual update checks.
