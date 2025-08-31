@@ -1,4 +1,5 @@
 <img width="512" height="768" alt="proxly_market2_smaller" src="https://github.com/user-attachments/assets/c612ef71-8ed0-43c1-9323-c664161b8e1b" />
+
 # Welcome to Proxly!
 
 Proxly is a macOS application designed to intercept and process URLs based on user-defined rules. It integrates with the system menu bar and is aware of macOS Focus Modes to offer a seamless user experience.
