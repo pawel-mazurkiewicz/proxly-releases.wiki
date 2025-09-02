@@ -27,5 +27,7 @@ To do that:
 
 If this is configured properly, Proxly should be able to act upon the state's change of that focus.
 
-**If the focus mode was changed before launching Proxly - Proxly will not react on focus change, you need to toggle it (turn focus mode off and on again) for the change to be recognized. This is due to Apple's API limitations. ** If the Proxly is running while Focus Mode changes its state, then there shouldn't be any issue in recognizing it.
+** If the focus mode was changed before launching Proxly - Proxly will not react on focus change, you need to toggle it (turn focus mode off and on again) for the change to be recognized. This is due to Apple's API limitations. ** 
+
+If the Proxly is running while Focus Mode changes its state, then there shouldn't be any issue in recognizing it.
 
