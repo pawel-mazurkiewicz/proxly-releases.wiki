@@ -4,8 +4,6 @@
 
 Proxly is a macOS application designed to intercept and process URLs based on user-defined rules. It integrates with the system menu bar and is aware of macOS Focus Modes to offer a seamless user experience.
 
-## Features
-
 # Proxly Features
 
 ## URL Redirection
