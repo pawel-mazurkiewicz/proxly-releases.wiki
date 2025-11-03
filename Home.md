@@ -41,7 +41,7 @@ All the Rule types support **Opener Constraint (Source App Routing)**: Route URL
 - Rule import and export functionality for backup and sharing.
 
 ## Localization
-- Available in **English, German, Spanish, French, and Polish**.
+- Available in **English, German, Spanish, French, Italian, Dutch and Polish**.
 
 ## Modern UI
 - Built with **SwiftUI**, supporting both Light and Dark modes with enhanced accessibility features.
