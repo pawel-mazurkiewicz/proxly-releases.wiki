@@ -1,5 +1,3 @@
-# URL Transformation User Guide
-
 ## What are URL Transformations?
 
 URL transformations let you automatically modify URLs before they open in your browser. Instead of just routing URLs to different browsers, you can change the URLs themselves—redirect to privacy-friendly alternatives, remove tracking parameters, or convert web links to open directly in native apps.
