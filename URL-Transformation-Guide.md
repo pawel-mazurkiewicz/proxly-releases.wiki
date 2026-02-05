@@ -43,20 +43,15 @@ Proxly offers two ways to transform URLs:
 3. Either create a new rule or edit an existing one
 4. Scroll down to find the **URL Transformation** section
 
-*[Screenshot: Rule editor with transformation section visible]*
-
 ### Step 2: Enable Transformation
 
 1. Toggle on **Enable URL Transformation**
 2. Choose your transformation type: **Template** or **JavaScript**
 
-*[Screenshot: Transformation toggle and type selector]*
 
 ### Step 3: Write Your Transformation
 
 Enter your transformation logic in the code editor. See examples below for common patterns.
-
-*[Screenshot: Transformation editor with code]*
 
 ### Step 4: Test Your Transformation
 
@@ -64,8 +59,6 @@ Enter your transformation logic in the code editor. See examples below for commo
 2. Click **Preview** to see the result
 3. Verify the transformed URL is correct
 4. Check the execution time (shown in milliseconds)
-
-*[Screenshot: Preview panel showing original and transformed URL]*
 
 ### Step 5: Save and Test
 
@@ -132,8 +125,6 @@ Input:  https://github.com/anthropics/claude-code/issues/42
 | `https://twitter.com/elonmusk` | `https://nitter.net/elonmusk` |
 | `https://twitter.com/nasa/status/123` | `https://nitter.net/nasa/status/123` |
 
-*[Screenshot: Nitter transformation in editor]*
-
 ---
 
 ### Remove All Tracking Parameters
@@ -151,8 +142,6 @@ Input:  https://github.com/anthropics/claude-code/issues/42
 
 **Note**: This removes ALL query parameters. If you need to keep some, use JavaScript instead.
 
-*[Screenshot: Clean URL transformation]*
-
 ---
 
 ### YouTube to Embed Player
@@ -168,8 +157,6 @@ https://youtube.com/embed/{query:v}
 | `https://youtube.com/watch?v=dQw4w9WgXcQ&list=xyz` | `https://youtube.com/embed/dQw4w9WgXcQ` |
 | `https://www.youtube.com/watch?v=abc123` | `https://youtube.com/embed/abc123` |
 
-*[Screenshot: YouTube embed transformation]*
-
 ---
 
 ### Google Search to DuckDuckGo
@@ -183,8 +170,6 @@ https://duckduckgo.com/?q={query:q}
 | Before | After |
 |--------|-------|
 | `https://google.com/search?q=swift+programming&source=hp` | `https://duckduckgo.com/?q=swift+programming` |
-
-*[Screenshot: Search engine redirect transformation]*
 
 ---
 
@@ -200,8 +185,6 @@ https://api.github.com/repos/{pathComponent:0}/{pathComponent:1}
 |--------|-------|
 | `https://github.com/anthropics/claude-code` | `https://api.github.com/repos/anthropics/claude-code` |
 | `https://github.com/apple/swift/issues/123` | `https://api.github.com/repos/apple/swift` |
-
-*[Screenshot: GitHub API transformation]*
 
 ---
 
@@ -262,8 +245,6 @@ return input.url;
 | `https://www.reddit.com/r/swift` | `https://old.reddit.com/r/swift` |
 | `https://m.reddit.com/r/apple` | `https://old.reddit.com/r/apple` |
 
-*[Screenshot: Reddit transformation]*
-
 ---
 
 ### Keep Only Specific Query Parameters
@@ -285,47 +266,6 @@ return input.scheme + '://' + input.host + input.path + newQuery;
 | Before | After |
 |--------|-------|
 | `https://shop.com/products?id=123&utm_source=fb&page=2` | `https://shop.com/products?id=123&page=2` |
-
-*[Screenshot: Selective query parameter transformation]*
-
----
-
-### Open Slack Links in the App
-
-**Purpose**: Convert Slack web URLs to open in the native app.
-
-```javascript
-if (input.host.includes('slack.com')) {
-  return input.url.replace('https://', 'slack://');
-}
-return input.url;
-```
-
-| Before | After |
-|--------|-------|
-| `https://myteam.slack.com/archives/C123` | `slack://myteam.slack.com/archives/C123` |
-
-*[Screenshot: Slack native app transformation]*
-
----
-
-### Open Notion Links in the App
-
-**Purpose**: Convert Notion web URLs to open in the native app.
-
-```javascript
-if (input.host === 'notion.so' || input.host === 'www.notion.so') {
-  return input.url.replace('https://notion.so', 'notion://notion.so')
-                  .replace('https://www.notion.so', 'notion://www.notion.so');
-}
-return input.url;
-```
-
-| Before | After |
-|--------|-------|
-| `https://notion.so/My-Page-123abc` | `notion://notion.so/My-Page-123abc` |
-
-*[Screenshot: Notion native app transformation]*
 
 ---
 
@@ -355,8 +295,6 @@ return input.url;
 | `https://youtube.com/watch?v=dQw4w9WgXcQ` | `https://invidious.snopyta.org/watch?v=dQw4w9WgXcQ` |
 | `https://youtu.be/dQw4w9WgXcQ` | `https://invidious.snopyta.org/watch?v=dQw4w9WgXcQ` |
 
-*[Screenshot: YouTube privacy transformation]*
-
 ---
 
 ### Multi-Site Privacy Redirector
@@ -384,8 +322,6 @@ return input.url;
 ```
 
 **Tip**: Create this as a catch-all rule with low priority so it applies to any matching domain.
-
-*[Screenshot: Multi-site redirector transformation]*
 
 ---
 
@@ -416,8 +352,6 @@ return input.url;
 | Before | After |
 |--------|-------|
 | `https://medium.com/@user/article-123` | `https://archive.is/https://medium.com/@user/article-123` |
-
-*[Screenshot: Archive transformation]*
 
 ---
 
