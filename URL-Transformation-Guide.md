@@ -482,18 +482,6 @@ return 'menubarx://open/?xurl=' + encodeURIComponent(input.url) + '&xwidth=300&x
 |-------|--------|
 | `https://google.com` | `menubarx://open/?xurl=https%3A%2F%2Fgoogle.com&xwidth=300&xheight=600&xbar=1` |
 
-### Example: Open Links in Obsidian
-
-Transform web URLs to open notes in Obsidian:
-
-```javascript
-// Convert a wiki-style URL to Obsidian
-if (input.host === 'my-wiki.example.com') {
-  var noteName = input.path.replace('/wiki/', '');
-  return 'obsidian://open?vault=MyVault&file=' + encodeURIComponent(noteName);
-}
-return input.url;
-```
 
 ### Important: Avoid Infinite Loops
 
