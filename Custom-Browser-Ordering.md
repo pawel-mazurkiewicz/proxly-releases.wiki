@@ -313,7 +313,7 @@ Basic browser ordering works without Profile Features.
    - Solution: Enable in Settings → Profile Features
 
 2. **Browser doesn't support profiles**
-   - Safari doesn't have profiles (only Chrome, Edge, Brave, Firefox do)
+   - Some browsers profiles are not supported
 
 3. **Profile directory not found**
    - Some browsers need to be opened once to create profile directory
