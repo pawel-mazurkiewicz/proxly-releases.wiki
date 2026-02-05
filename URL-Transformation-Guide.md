@@ -441,6 +441,94 @@ Your JavaScript didn't return a value.
 3. **Check the preview** - Verify the transformation works in the editor
 
 ---
+## Custom URL Scheme Target
+
+When your transformation produces a custom URL scheme (like `menubarx://`, `slack://`, or `notion://`), you need to select **Custom URL Scheme** as the target instead of a browser.
+
+### What is the Custom URL Scheme Target?
+
+The Custom URL Scheme target tells Proxly to open the transformed URL directly through macOS, without routing it to a browser. This allows macOS to send the URL to whatever app handles that custom scheme.
+
+### When to Use It
+
+Use the Custom URL Scheme target when your transformation:
+- Converts `https://` URLs to app-specific schemes (e.g., `slack://`, `notion://`, `menubarx://`)
+- Creates URLs for apps that aren't browsers
+- Produces URLs that shouldn't be opened in any browser
+
+### How to Set It Up
+
+1. **Create a rule** with a domain pattern that matches URLs you want to transform
+2. **Enable URL Transformation** and write your transformation logic
+3. **Select "Custom URL Scheme"** as the target (appears in the browser selection area when transformation is enabled)
+
+*[Screenshot: Custom URL Scheme option in browser selector]*
+
+### Example: MenuBarX Integration
+
+MenuBarX is a menu bar browser that accepts URLs via a custom scheme. Here's how to open Google in a small MenuBarX window:
+
+**Rule Setup**:
+- **Domain**: `*.google.com`
+- **Transformation Type**: JavaScript
+- **Target**: Custom URL Scheme
+
+**Transformation Code**:
+```javascript
+return 'menubarx://open/?xurl=' + encodeURIComponent(input.url) + '&xwidth=300&xheight=600&xbar=1';
+```
+
+| Input | Output |
+|-------|--------|
+| `https://google.com` | `menubarx://open/?xurl=https%3A%2F%2Fgoogle.com&xwidth=300&xheight=600&xbar=1` |
+
+### Example: Open Links in Obsidian
+
+Transform web URLs to open notes in Obsidian:
+
+```javascript
+// Convert a wiki-style URL to Obsidian
+if (input.host === 'my-wiki.example.com') {
+  var noteName = input.path.replace('/wiki/', '');
+  return 'obsidian://open?vault=MyVault&file=' + encodeURIComponent(noteName);
+}
+return input.url;
+```
+
+### Important: Avoid Infinite Loops
+
+**Problem**: If your transformation doesn't change the URL (e.g., the JavaScript condition doesn't match), and you're using the Custom URL Scheme target with an `https://` URL, macOS will route it back to Proxly, causing an infinite loop.
+
+**Proxly handles this automatically**: When a "circular transformation" is detected (URL unchanged after transformation), Proxly uses your fallback browser settings instead of the Custom URL Scheme target. You'll see a warning in the logs:
+
+```
+[WARNING] Circular transformation with Custom URL Scheme target detected for rule 'my rule'. Using fallback behavior to prevent infinite loop.
+```
+
+**Best Practice**: Make your domain pattern specific to the URLs you actually want to transform:
+
+```
+# Good: Only matches Google
+*.google.com
+
+# Risky: Matches everything, transformation might not apply to all URLs
+*
+```
+
+### Custom URL Scheme vs Native App Transformation
+
+Proxly offers two ways to open links in apps:
+
+| Feature | Custom URL Scheme | Native App Transformation |
+|---------|-------------------|---------------------------|
+| **Setup** | Write JavaScript/Template transformation | Select from preset apps |
+| **Flexibility** | Full control over URL format | Limited to supported patterns |
+| **Use Case** | Any app with URL scheme | Supported apps (Slack, Notion, etc.) |
+| **Complexity** | Intermediate | Easy |
+
+Use **Custom URL Scheme** when you need full control over the URL format or when working with apps not in the Native App presets.
+
+---
 
 ## Combining Transformations with Other Features
 
@@ -528,4 +616,14 @@ input.queryParams  // {"param": "value"}
 | Open in app | N/A | `input.url.replace('https://', 'app://')` |
 | Conditional change | N/A | `if (condition) return newUrl;` |
 
+### Target Types
+
+| Target | When to Use |
+|--------|-------------|
+| **Browser** | Normal transformed URLs (https://, http://) |
+| **Custom URL Scheme** | Transformed URLs with custom schemes (slack://, menubarx://, etc.) |
+| **Drop URL (Block)** | Block URLs entirely |
+| **Show Browser Chooser** | Let user pick browser each time |
+
+**Tip**: The "Custom URL Scheme" option only appears when URL Transformation is enabled.
 
